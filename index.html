@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>リヒト吹奏楽団 チケット申込</title>
+<script>
+var FALLBACK = "https://docs.google.com/forms/d/e/1FAIpQLSc9V2MMS5SkCDXDR7ftxZtoH88z1ywdzm4ZUbYfbwLZdAtqxw/viewform";
+fetch("dest.json", {cache: "no-store"})
+  .then(function(r){ return r.json(); })
+  .then(function(d){
+    var url = (d && d.url) ? d.url : FALLBACK;
+    var a = document.getElementById("dest-link");
+    if (a) { a.href = url; }
+    window.location.replace(url);
+  })
+  .catch(function(){ window.location.replace(FALLBACK); });
+</script>
+</head>
+<body>
+<p>移動しています。自動で移動しない場合は<a id="dest-link" href="https://docs.google.com/forms/d/e/1FAIpQLSc9V2MMS5SkCDXDR7ftxZtoH88z1ywdzm4ZUbYfbwLZdAtqxw/viewform">こちら</a>をタップしてください。</p>
+</body>
+</html>
